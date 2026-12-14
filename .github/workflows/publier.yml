@@ -1,0 +1,74 @@
+name: Publier sur Instagram
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"   # toutes les 15 min (GitHub peut retarder de 5 à 30 min)
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "dry-run = vérifier · conteneur = test chez Instagram sans publier · live = publier"
+        type: choice
+        options: [dry-run, conteneur, live]
+        default: dry-run
+      post:
+        description: "Numéro d'un post précis (ex. 07). Vide = le prochain post dû du calendrier."
+        required: false
+      tous:
+        description: "Vérifier tous les posts à venir (dry-run ou conteneur uniquement)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publication-instagram
+  cancel-in-progress: false
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Choisir le mode
+        id: mode
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "mode=${{ inputs.mode }}" >> "$GITHUB_OUTPUT"
+          else
+            # Les exécutions planifiées suivent la variable MODE_PUBLICATION (dry-run tant qu'elle ne vaut pas live)
+            if [ "${{ vars.MODE_PUBLICATION }}" = "live" ]; then echo "mode=live"; else echo "mode=dry-run"; fi >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publier (ou vérifier)
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          MEDIA_BASE_URL: ${{ vars.MEDIA_BASE_URL }}
+          IG_API_VERSION: ${{ vars.IG_API_VERSION }}
+          MODE: ${{ steps.mode.outputs.mode }}
+          POST: ${{ inputs.post }}
+          TOUS: ${{ inputs.tous }}
+        run: |
+          ARGS="--mode $MODE"
+          if [ -n "$POST" ]; then ARGS="$ARGS --post $(echo "$POST" | tr -cd '0-9')"; fi
+          if [ "$TOUS" = "true" ]; then ARGS="$ARGS --tous"; fi
+          if [ -z "$IG_API_VERSION" ]; then unset IG_API_VERSION; fi
+          python scripts/publier.py $ARGS
+
+      - name: Enregistrer le calendrier mis à jour
+        if: always() && steps.mode.outputs.mode == 'live'
+        run: |
+          if ! git diff --quiet calendrier.csv; then
+            git config user.name "publication-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add calendrier.csv
+            git commit -m "calendrier : mise à jour après publication"
+            git pull --rebase
+            git push
+          fi
