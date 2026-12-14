@@ -11,8 +11,12 @@ import json, subprocess, sys, shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-MUSIQUE = ROOT / "musique" / "fond-energique.wav"
-MUSIQUE_LUFS = -11.3
+MUSIQUE = ROOT / "musique" / "sounds-good-mixkit-1077.mp3"  # « Sounds Good », Michael Ramir C. (Mixkit, licence gratuite)
+MUSIQUE_LUFS = -16.6
+
+
+def voix_interdite(num):
+    return 25 <= int(num) <= 35
 
 
 def lufs(path):
@@ -34,6 +38,8 @@ def duree(path):
 for num in sys.argv[1:]:
     d = ROOT / "posts" / num
     reel, marque = d / "reel.mp4", d / ".musique"
+    if voix_interdite(num):
+        print(f"{num} : reel de meeting, son d'origine seul (règle de Dimitri)"); continue
     if not reel.exists():
         print(f"{num} : pas de reel"); continue
     if marque.exists():

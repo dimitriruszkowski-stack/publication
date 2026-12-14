@@ -1,13 +1,12 @@
-> 14/12/2026 : Dimitri préfère les posts SANS musique. Ce morceau n'est plus utilisé (gardé pour mémoire : déjà présent dans les reels 13 et 14 publiés).
-
 # Musique des reels : licences
 
-| Fichier | Origine | Licence |
-|---|---|---|
-| `fond-energique.wav` | Composition originale générée par `scripts/musique.py` (synthèse : batterie, basse, accords, aucun échantillon externe), 124 BPM, ~62 s, créée le 14/12/2026 pour ce compte | CC0 1.0 (domaine public) : aucun droit à payer ni à créditer, aucun risque Content ID |
+| Fichier | Morceau | Source | Licence |
+|---|---|---|---|
+| `sounds-good-mixkit-1077.mp3` | « Sounds Good », Michael Ramir C. (funk-rock, 1:36) | Mixkit (Envato), téléchargé le 14/12/2026 : https://mixkit.co/free-stock-music/funk/ (id 1077) | Mixkit Stock Music Free License : usage commercial et réseaux sociaux autorisé, sans attribution obligatoire (https://mixkit.co/license/#musicFree). Revente du morceau seul interdite. |
+| `fond-energique.wav` | composition générée par `scripts/musique.py` | interne | CC0. Rejetée par Dimitri le 14/12/2026, n'est plus utilisée. |
 
-Mixage (`scripts/ajouter_musique.py`) :
-- signature sonore unique du compte : le même morceau sur tous les posts sans son d'origine (reels muets 01, 05, 10, 14, 18 et diaporamas tirés des carrousels), environ -15 LUFS ;
-- reels de meeting (25 à 35) : AUCUNE musique, son d'origine seul (choix de Dimitri, 14/12/2026).
-
-Pour ajouter un morceau externe, il faut une licence écrite qui autorise l'usage sur Instagram (CC0, CC-BY avec crédit en légende, ou la licence Pixabay). Ajoute-le dans ce tableau avec le lien vers sa licence.
+Règles (Dimitri, 14/12/2026) :
+- musique « Sounds Good » sur les reels SANS son d'origine (01, 05, 10, 18…), ~-15 LUFS, via `scripts/ajouter_musique.py` ;
+- reels de meeting (25 à 35) : AUCUNE musique, son du discours seul ;
+- les carrousels restent des carrousels d'images ;
+- ne jamais retoucher un post déjà publié.
