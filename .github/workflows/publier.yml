@@ -50,6 +50,7 @@ jobs:
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           MEDIA_BASE_URL: ${{ vars.MEDIA_BASE_URL }}
+          PYTHONUNBUFFERED: "1"
           IG_API_VERSION: ${{ vars.IG_API_VERSION }}
           MODE: ${{ steps.mode.outputs.mode }}
           POST: ${{ inputs.post }}
