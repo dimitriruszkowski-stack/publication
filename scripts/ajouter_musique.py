@@ -48,11 +48,11 @@ for num in sys.argv[1:]:
     dur = duree(reel)
     if voix < -50:
         cible, mode = -14.0, "musique seule"
-        filtre = (f"[1:a]volume={cible - MUSIQUE_LUFS:.1f}dB,atrim=0:{dur:.2f},"
+        filtre = (f"[1:a]volume={cible - MUSIQUE_LUFS:.1f}dB,alimiter=limit=0.89:level=false,atrim=0:{dur:.2f},"
                   f"afade=t=out:st={max(0, dur - 1.5):.2f}:d=1.5[a]")
     else:
         cible, mode = voix - 20, f"sous la voix ({voix:.1f} LUFS)"
-        filtre = (f"[1:a]volume={cible - MUSIQUE_LUFS:.1f}dB,atrim=0:{dur:.2f},"
+        filtre = (f"[1:a]volume={cible - MUSIQUE_LUFS:.1f}dB,alimiter=limit=0.89:level=false,atrim=0:{dur:.2f},"
                   f"afade=t=out:st={max(0, dur - 1.5):.2f}:d=1.5[m];"
                   f"[0:a][m]amix=inputs=2:duration=first:normalize=0[a]")
     tmp = d / "reel.tmp.mp4"
