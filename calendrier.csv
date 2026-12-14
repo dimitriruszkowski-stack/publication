@@ -1,25 +1,25 @@
 quand;post;statut;publie_le;media_id;lien;note
-2026-12-14 18:30;37;manuel;;;;riposte CSG ; programmé dans l'app
+2026-12-14 18:30;37;a_publier;;;;riposte CSG
 2026-12-14 19:00;20;manuel;;;;programmé dans l'app
-2026-12-14 19:15;14;manuel;;;;Reel muet via API ; programmé dans l'app
+2026-12-14 19:15;14;a_publier;;;;Reel muet via API
 2026-12-14 19:30;13;manuel;;;;programmé dans l'app
 2026-12-14 19:45;12;manuel;;;;programmé dans l'app
 2026-12-14 20:00;15;manuel;;;;programmé dans l'app
-2026-12-14 20:15;01;manuel;;;;Reel muet via API  ; programmé dans l'app; à épingler à la main
-2026-12-15 12:00;38;manuel;;;;riposte Nanterre ; programmé dans l'app
-2026-12-15 18:30;39;manuel;;;;riposte antisémitisme ; programmé dans l'app
-2026-12-16 12:00;23;manuel;;;;actualité ; programmé dans l'app
-2026-12-16 18:30;25;manuel;;;;Reel meeting Lyon (son du discours) : LFI/Macron/RN ; programmé dans l'app
-2026-12-17 12:00;36;manuel;;;;riposte Valet/sécurité ; programmé dans l'app
-2026-12-17 18:30;33;manuel;;;;Reel meeting Lyon : c'est nous qui arrivons ; programmé dans l'app
-2026-12-18 12:00;24;manuel;;;;actualité ; programmé dans l'app
-2026-12-18 18:30;26;manuel;;;;Reel meeting Lyon : tabac/travail ; programmé dans l'app
-2026-12-19 12:00;22;manuel;;;;actualité ; programmé dans l'app
-2026-12-19 18:30;28;manuel;;;;Reel meeting Lyon : semelle par décret ; programmé dans l'app
-2026-12-20 12:00;29;manuel;;;;Reel meeting Lyon : électeurs LFI ; programmé dans l'app
-2026-12-20 18:30;34;manuel;;;;Reel meeting Lyon : la vague c'est vous ; programmé dans l'app
-2026-12-21 12:00;27;manuel;;;;Reel meeting Lyon : ultra-libéral/Hollande ; programmé dans l'app
-2026-12-21 18:30;32;manuel;;;;Reel meeting Lyon : devant Mélenchon ; programmé dans l'app
+2026-12-14 20:15;01;a_publier;;;;Reel muet via API ; à épingler à la main
+2026-12-15 12:00;38;a_publier;;;;riposte Nanterre
+2026-12-15 18:30;39;a_publier;;;;riposte antisémitisme
+2026-12-16 12:00;23;a_publier;;;;actualité
+2026-12-16 18:30;25;a_publier;;;;Reel meeting Lyon (son du discours) : LFI/Macron/RN
+2026-12-17 12:00;36;a_publier;;;;riposte Valet/sécurité
+2026-12-17 18:30;33;a_publier;;;;Reel meeting Lyon : c'est nous qui arrivons
+2026-12-18 12:00;24;a_publier;;;;actualité
+2026-12-18 18:30;26;a_publier;;;;Reel meeting Lyon : tabac/travail
+2026-12-19 12:00;22;a_publier;;;;actualité
+2026-12-19 18:30;28;a_publier;;;;Reel meeting Lyon : semelle par décret
+2026-12-20 12:00;29;a_publier;;;;Reel meeting Lyon : électeurs LFI
+2026-12-20 18:30;34;a_publier;;;;Reel meeting Lyon : la vague c'est vous
+2026-12-21 12:00;27;a_publier;;;;Reel meeting Lyon : ultra-libéral/Hollande
+2026-12-21 18:30;32;a_publier;;;;Reel meeting Lyon : devant Mélenchon
 2026-12-22 18:30;35;a_publier;;;;Reel meeting Lyon : dignité humaine / antiracistes
 ;02;attente;;;;à replanifier (tri actualité)
 ;03;attente;;;;à replanifier (tri actualité)
