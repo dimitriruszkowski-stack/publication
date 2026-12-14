@@ -3,19 +3,19 @@ quand;post;statut;publie_le;media_id;lien;note
 2026-12-14 19:00;20;publie;2026-12-14 19:00;17923319337496998;https://www.instagram.com/p/Dg8DA-XD-FH/;
 2026-12-14 19:15;14;publie;2026-12-14 19:15;17928810675446049;https://www.instagram.com/reel/Dg8EvFIBRfz/;
 2026-12-14 19:30;13;publie;2026-12-14 19:30;18150883924604813;https://www.instagram.com/reel/Dg8GdH1ip0J/;
-2026-12-14 19:45;12;attente;;;;musique à remplacer (suspendu 14/12)
-2026-12-14 20:00;15;attente;;;;musique à remplacer (suspendu 14/12)
+2026-12-14 19:45;12;a_publier;;;;
+2026-12-14 20:00;15;a_publier;;;;
 2026-12-14 20:05;40;a_publier;;;;manifeste du slogan
-2026-12-14 20:15;01;attente;;;;"musique à remplacer (suspendu 14/12) ; Reel + musique de fond (CC0)"
+2026-12-14 20:15;01;a_publier;;;;Reel muet
 2026-12-15 12:00;38;a_publier;;;;riposte Nanterre
-2026-12-15 18:30;39;attente;;;;"musique à remplacer (suspendu 14/12) ; riposte antisémitisme"
-2026-12-16 12:00;23;attente;;;;"musique à remplacer (suspendu 14/12) ; actualité"
+2026-12-15 18:30;39;a_publier;;;;riposte antisémitisme
+2026-12-16 12:00;23;a_publier;;;;actualité
 2026-12-16 18:30;25;a_publier;;;;Reel meeting Lyon (son du discours) : LFI/Macron/RN
 2026-12-17 12:00;36;a_publier;;;;riposte Valet/sécurité
 2026-12-17 18:30;33;a_publier;;;;Reel meeting Lyon : c'est nous qui arrivons
 2026-12-18 12:00;24;a_publier;;;;actualité
 2026-12-18 18:30;26;a_publier;;;;Reel meeting Lyon : tabac/travail
-2026-12-19 12:00;22;attente;;;;"musique à remplacer (suspendu 14/12) ; actualité"
+2026-12-19 12:00;22;a_publier;;;;actualité
 2026-12-19 18:30;28;a_publier;;;;Reel meeting Lyon : semelle par décret
 2026-12-20 12:00;29;a_publier;;;;Reel meeting Lyon : électeurs LFI
 2026-12-20 18:30;34;a_publier;;;;Reel meeting Lyon : la vague c'est vous

@@ -1,3 +1,5 @@
+> 14/12/2026 : Dimitri préfère les posts SANS musique. Ce morceau n'est plus utilisé (gardé pour mémoire : déjà présent dans les reels 13 et 14 publiés).
+
 # Musique des reels : licences
 
 | Fichier | Origine | Licence |
