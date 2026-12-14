@@ -1,0 +1,41 @@
+name: Jeton Instagram
+
+on:
+  schedule:
+    - cron: "0 7 * * 1"   # chaque lundi, 8 h ou 9 h à Paris
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  jeton:
+    runs-on: ubuntu-latest
+    env:
+      HAS_PAT: ${{ secrets.GH_PAT != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Option A (automatique) : le secret GH_PAT existe → renouvelle le jeton et met à jour le secret.
+      - name: Renouveler et enregistrer le jeton
+        if: ${{ env.HAS_PAT == 'true' }}
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          python scripts/jeton.py --renouveler --sortie "$RUNNER_TEMP/jeton"
+          gh secret set IG_ACCESS_TOKEN --repo "$GITHUB_REPOSITORY" < "$RUNNER_TEMP/jeton"
+          rm -f "$RUNNER_TEMP/jeton"
+          echo "✓ secret IG_ACCESS_TOKEN mis à jour"
+
+      # Option B (manuelle) : pas de GH_PAT → vérifie le jeton et alerte (échec = email) à 50 jours.
+      - name: Vérifier le jeton
+        if: ${{ env.HAS_PAT != 'true' }}
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          JETON_CREE_LE: ${{ vars.JETON_CREE_LE }}
+        run: python scripts/jeton.py
