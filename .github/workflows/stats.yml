@@ -1,0 +1,39 @@
+name: Relevé des stats Instagram
+
+on:
+  schedule:
+    # Deux passages tôt le matin (heure de Paris) : le cron GitHub peut prendre 1 à 2 h de retard.
+    - cron: "7 4 * * *"
+    - cron: "37 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stats-instagram
+  cancel-in-progress: false
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Relever les stats
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          PYTHONUNBUFFERED: "1"
+        run: python scripts/stats.py
+      - name: Enregistrer
+        run: |
+          git config user.name "publication-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stats/
+          if git diff --cached --quiet; then echo "Rien de nouveau"; exit 0; fi
+          git commit -qm "stats : relevé du $(TZ=Europe/Paris date +%F)"
+          for i in 1 2 3 4; do git pull -q --rebase && git push -q && exit 0; sleep $((i*5)); done
+          exit 1
