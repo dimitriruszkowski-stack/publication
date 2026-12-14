@@ -5,9 +5,17 @@ quand;post;statut;publie_le;media_id;lien;note
 2026-12-14 19:00;12;a_publier;;;;
 2026-12-14 19:20;15;a_publier;;;;
 2026-12-14 19:40;01;a_publier;;;;Reel muet via API ; à épingler à la main
-2026-12-14 20:30;23;a_publier;;;;actualité
-2026-12-15 12:00;24;a_publier;;;;actualité
-2026-12-15 18:00;22;a_publier;;;;actualité
+2026-12-15 12:00;23;a_publier;;;;actualité
+2026-12-15 18:30;25;a_publier;;;;Reel meeting Lyon (son du discours) : LFI/Macron/RN
+2026-12-16 12:00;24;a_publier;;;;actualité
+2026-12-16 18:30;33;a_publier;;;;Reel meeting Lyon : c'est nous qui arrivons
+2026-12-17 12:00;22;a_publier;;;;actualité
+2026-12-17 18:30;26;a_publier;;;;Reel meeting Lyon : tabac/travail
+2026-12-18 12:00;29;a_publier;;;;Reel meeting Lyon : électeurs LFI
+2026-12-18 18:30;28;a_publier;;;;Reel meeting Lyon : semelle par décret
+2026-12-19 12:00;34;a_publier;;;;Reel meeting Lyon : la vague c'est vous
+2026-12-19 18:30;27;a_publier;;;;Reel meeting Lyon : ultra-libéral/Hollande
+2026-12-20 18:30;32;a_publier;;;;Reel meeting Lyon : devant Mélenchon
 ;02;attente;;;;à replanifier (tri actualité)
 ;03;attente;;;;à replanifier (tri actualité)
 ;04;attente;;;;à replanifier (tri actualité)
@@ -23,3 +31,5 @@ quand;post;statut;publie_le;media_id;lien;note
 ;18;attente;;;;à replanifier (tri actualité)
 ;19;attente;;;;à replanifier (tri actualité)
 ;21;attente;;;;à replanifier (tri actualité)
+;30;attente;;;;Reel meeting Lyon en réserve : jeunesse
+;31;attente;;;;Reel meeting Lyon en réserve : Londres, revenez
