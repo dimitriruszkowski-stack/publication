@@ -34,6 +34,23 @@ def main():
     a = ap.parse_args()
     token = os.environ.get("IG_ACCESS_TOKEN") or sys.exit("IG_ACCESS_TOKEN non défini")
 
+    if token.startswith("EA"):
+        # Jeton de la connexion unifiée (Facebook Login for Business)
+        ig = os.environ.get("IG_USER_ID", "17841459968326963")
+        moi = get(f"https://graph.facebook.com/{VERSION}/{ig}", {"fields": "username", "access_token": token})
+        print(f"✓ jeton valide pour @{moi.get('username')}")
+        info = get(f"https://graph.facebook.com/{VERSION}/debug_token",
+                   {"input_token": token, "access_token": token}).get("data", {})
+        exp = int(info.get("expires_at") or 0)
+        if exp == 0:
+            print("✓ jeton sans date d'expiration : rien à renouveler")
+        else:
+            jours = (date.fromtimestamp(exp) - date.today()).days
+            print(f"Jeton valable encore {jours} jours.")
+            if jours <= 10:
+                sys.exit("✗ Jeton à régénérer dans les 10 jours (Meta for Developers > API Instagram > Générer un token).")
+        return
+
     moi = get(f"https://graph.instagram.com/{VERSION}/me", {"fields": "username", "access_token": token})
     print(f"✓ jeton valide pour @{moi.get('username')}")
 

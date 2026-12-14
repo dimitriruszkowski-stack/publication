@@ -41,7 +41,13 @@ CALENDRIER = ROOT / "calendrier.csv"
 POSTS = ROOT / "posts"
 TZ = ZoneInfo("Europe/Paris")
 API_VERSION = os.environ.get("IG_API_VERSION", "v25.0")
-GRAPH = os.environ.get("IG_GRAPH_BASE", "https://graph.instagram.com") + f"/{API_VERSION}"
+# Jeton « IGA… » (connexion Instagram) -> graph.instagram.com ;
+# jeton « EAA… » (connexion unifiée / Facebook Login for Business) -> graph.facebook.com.
+_TOKEN = os.environ.get("IG_ACCESS_TOKEN", "")
+_BASE_DEFAUT = "https://graph.facebook.com" if _TOKEN.startswith("EA") else "https://graph.instagram.com"
+GRAPH = os.environ.get("IG_GRAPH_BASE", _BASE_DEFAUT) + f"/{API_VERSION}"
+FACEBOOK = "graph.facebook.com" in GRAPH
+IG_USER_ID = os.environ.get("IG_USER_ID", "17841459968326963")  # @lafeuilledor.2027
 CHAMPS = ["quand", "post", "statut", "publie_le", "media_id", "lien", "note"]
 RETARD_MAX = timedelta(hours=24)  # au-delà, on ne rattrape pas : un humain replanifie
 
@@ -259,8 +265,12 @@ def main():
     token = bool(os.environ.get("IG_ACCESS_TOKEN"))
     ig_id = None
     if token:
-        moi = api("GET", "me", fields="user_id,username")
-        ig_id = moi.get("user_id") or moi["id"]
+        if FACEBOOK:
+            ig_id = IG_USER_ID
+            moi = api("GET", ig_id, fields="username")
+        else:
+            moi = api("GET", "me", fields="user_id,username")
+            ig_id = moi.get("user_id") or moi["id"]
         quota = api("GET", f"{ig_id}/content_publishing_limit", fields="quota_usage,config")
         q = (quota.get("data") or [{}])[0]
         print(f"Compte @{moi.get('username')} · quota utilisé sur 24 h : "

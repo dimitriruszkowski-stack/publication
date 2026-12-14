@@ -28,9 +28,11 @@ jobs:
           GH_TOKEN: ${{ secrets.GH_PAT }}
         run: |
           python scripts/jeton.py --renouveler --sortie "$RUNNER_TEMP/jeton"
-          gh secret set IG_ACCESS_TOKEN --repo "$GITHUB_REPOSITORY" < "$RUNNER_TEMP/jeton"
-          rm -f "$RUNNER_TEMP/jeton"
-          echo "✓ secret IG_ACCESS_TOKEN mis à jour"
+          if [ -s "$RUNNER_TEMP/jeton" ]; then
+            gh secret set IG_ACCESS_TOKEN --repo "$GITHUB_REPOSITORY" < "$RUNNER_TEMP/jeton"
+            rm -f "$RUNNER_TEMP/jeton"
+            echo "✓ secret IG_ACCESS_TOKEN mis à jour"
+          fi
 
       # Option B (manuelle) : pas de GH_PAT → vérifie le jeton et alerte (échec = email) à 50 jours.
       - name: Vérifier le jeton
