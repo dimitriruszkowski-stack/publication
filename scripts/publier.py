@@ -49,6 +49,10 @@ GRAPH = os.environ.get("IG_GRAPH_BASE", _BASE_DEFAUT) + f"/{API_VERSION}"
 FACEBOOK = "graph.facebook.com" in GRAPH
 IG_USER_ID = os.environ.get("IG_USER_ID", "17841459968326963")  # @lafeuilledor.2027
 CHAMPS = ["quand", "post", "statut", "publie_le", "media_id", "lien", "note"]
+# Article L49 du Code électoral : aucune propagande la veille ni le jour du scrutin.
+# Présidentielle 2027 : tours fixés aux 18 avril et 2 mai 2027 ; l'outre-mer d'Amérique vote
+# le samedi, donc on bloque aussi le vendredi. Aucune publication (live) ces jours-là, heure de Paris.
+JOURS_BLOQUES = {"2027-04-16", "2027-04-17", "2027-04-18", "2027-04-30", "2027-05-01", "2027-05-02"}
 RETARD_MAX = timedelta(hours=24)  # au-delà, on ne rattrape pas : un humain replanifie
 
 
@@ -232,6 +236,10 @@ def main():
     lignes = lire_calendrier()
     maintenant = datetime.now(TZ)
     modifie = False
+
+    if a.mode == "live" and f"{maintenant:%Y-%m-%d}" in JOURS_BLOQUES:
+        print(f"⛔ {maintenant:%Y-%m-%d} : veille ou jour de scrutin (art. L49 du Code électoral), aucune publication.")
+        return
 
     if a.post:
         cibles = [l for l in lignes if l["post"] == a.post.zfill(2)]
