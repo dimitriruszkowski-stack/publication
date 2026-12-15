@@ -89,18 +89,22 @@ def decrire_post(num):
     if not d.is_dir():
         raise ValueError(f"dossier posts/{num} introuvable")
     legende = (d / "legende.txt").read_text(encoding="utf-8").strip()
+    # Option : posts/NN/collaborateurs.txt (1 compte par ligne, sans @, 3 max) -> invitation collab.
+    fc = d / "collaborateurs.txt"
+    collab = [l.strip().lstrip("@") for l in fc.read_text(encoding="utf-8").splitlines()
+              if l.strip() and not l.startswith("#")] if fc.exists() else []
     slides = sorted(d.glob("slide*.jpg"), key=lambda p: int(re.search(r"\d+", p.stem).group()))
     reel = d / "reel.mp4"
     if reel.exists():
         couv = d / "couverture.jpg"
-        return {"num": num, "type": "reel", "legende": legende,
+        return {"num": num, "type": "reel", "legende": legende, "collab": collab,
                 "fichiers": [reel] + ([couv] if couv.exists() else [])}
     if not slides:
         raise ValueError(f"posts/{num} : aucune image slideN.jpg ni reel.mp4")
     if len(slides) > 10:
         raise ValueError(f"posts/{num} : {len(slides)} images, le carrousel API est limité à 10")
     return {"num": num, "type": "image" if len(slides) == 1 else "carrousel",
-            "legende": legende, "fichiers": slides}
+            "legende": legende, "collab": collab, "fichiers": slides}
 
 
 def verifier_post(p):
@@ -111,6 +115,8 @@ def verifier_post(p):
         pb.append(f"légende trop longue ({len(t)} > 2200 caractères)")
     if len(re.findall(r"(?<!\w)#\w+", t)) > 30:
         pb.append("plus de 30 hashtags")
+    if len(p.get("collab", [])) > 3:
+        pb.append("plus de 3 collaborateurs invités")
     if len(re.findall(r"(?<![\w/])@[\w.]+", t)) > 20:
         pb.append("plus de 20 mentions @")
     for f in p["fichiers"]:
@@ -183,9 +189,10 @@ def attendre_conteneur(cid, max_s=600):
 
 def creer_conteneurs(ig_id, p):
     """Crée le(s) conteneur(s) et renvoie l'id du conteneur à publier."""
+    extra = {"collaborators": json.dumps(p["collab"])} if p.get("collab") else {}
     if p["type"] == "reel":
         params = {"media_type": "REELS", "video_url": url_publique(p["fichiers"][0]),
-                  "caption": p["legende"], "share_to_feed": "true"}
+                  "caption": p["legende"], "share_to_feed": "true", **extra}
         if len(p["fichiers"]) > 1:
             params["cover_url"] = url_publique(p["fichiers"][1])
         cid = api("POST", f"{ig_id}/media", **params)["id"]
@@ -193,7 +200,7 @@ def creer_conteneurs(ig_id, p):
         return cid
     if p["type"] == "image":
         cid = api("POST", f"{ig_id}/media", image_url=url_publique(p["fichiers"][0]),
-                  caption=p["legende"])["id"]
+                  caption=p["legende"], **extra)["id"]
         attendre_conteneur(cid, 120)
         return cid
     enfants = []
@@ -203,7 +210,7 @@ def creer_conteneurs(ig_id, p):
     for e in enfants:
         attendre_conteneur(e, 120)
     cid = api("POST", f"{ig_id}/media", media_type="CAROUSEL",
-              children=",".join(enfants), caption=p["legende"])["id"]
+              children=",".join(enfants), caption=p["legende"], **extra)["id"]
     attendre_conteneur(cid, 120)
     return cid
 
