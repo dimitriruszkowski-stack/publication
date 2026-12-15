@@ -1,4 +1,4 @@
-relevé 2026-12-15 05:42 UTC · API graph.facebook.com
+relevé 2026-12-15 07:15 UTC · API graph.facebook.com
 ads_management: granted
 ads_read: granted
 instagram_basic: granted
