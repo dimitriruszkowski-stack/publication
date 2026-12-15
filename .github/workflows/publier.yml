@@ -69,18 +69,29 @@ jobs:
           git config user.name "publication-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           FIN=$(( $(date +%s) + 170*60 ))
+          DERNIERE_PUB=0
           while true; do
             git pull -q --rebase || true
-            python scripts/publier.py $ARGS || echo "⚠ échec de ce passage, on continue"
+            if ! python scripts/publier.py $ARGS; then
+              # Erreur API (accès bloqué, jeton…) : on arrête ce passage au lieu de réessayer en boucle.
+              echo "✗ échec : arrêt de ce passage (le prochain cron réessaiera)"
+              ECHEC=1
+            fi
+            if git diff calendrier.csv | grep -q '^+.*;publie;'; then DERNIERE_PUB=$(date +%s); fi
             if ! git diff --quiet calendrier.csv; then
               git add calendrier.csv
               git commit -qm "calendrier : mise à jour après publication"
               git pull -q --rebase && git push -q || echo "⚠ push du calendrier raté"
             fi
+            if [ "${ECHEC:-0}" = "1" ]; then exit 1; fi
             PROCHAIN=$(python scripts/prochain.py)
             MAINTENANT=$(date +%s)
             if [ -z "$PROCHAIN" ] || [ "$PROCHAIN" -ge "$FIN" ]; then echo "Plus rien dans la fenêtre : fin."; break; fi
             ATTENTE=$(( PROCHAIN - MAINTENANT ))
+            # Rattrapage : jamais deux publications à moins de 40 min d'écart.
+            MIN=$(( DERNIERE_PUB + 40*60 - MAINTENANT ))
+            if [ "$ATTENTE" -lt "$MIN" ]; then ATTENTE=$MIN; fi
+            if [ $(( MAINTENANT + ATTENTE )) -ge "$FIN" ]; then echo "Prochain créneau hors fenêtre : fin."; break; fi
             if [ "$ATTENTE" -lt 30 ]; then ATTENTE=30; fi
             echo "Prochain post dans $(( ATTENTE / 60 )) min : attente."
             sleep "$ATTENTE"
