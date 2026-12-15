@@ -84,11 +84,31 @@ def heure(l):
 
 
 # ---------------------------------------------------------------- post local
+ABONNE_TOI = "🍂 Abonne-toi à @lafeuilledor.2027 : un démontage chiffré par jour."
+
+
+def ajouter_abonne_toi(t):
+    """Ajoute la ligne d'abonnement à toute légende qui ne l'a pas (règle Dimitri, 16/12/2026) :
+    sous la ligne 👉, sinon avant « Sources : », sinon à la fin."""
+    if "Abonne-toi" in t:
+        return t
+    lignes = t.split("\n")
+    i = next((k + 1 for k, l in enumerate(lignes) if l.startswith("👉")), None)
+    if i is None:
+        i = next((k for k, l in enumerate(lignes) if l.startswith("Sources")), None)
+        if i is not None:
+            lignes[i:i] = [ABONNE_TOI, ""]
+            return "\n".join(lignes)
+        return t + "\n\n" + ABONNE_TOI
+    lignes.insert(i, ABONNE_TOI)
+    return "\n".join(lignes)
+
+
 def decrire_post(num):
     d = POSTS / num
     if not d.is_dir():
         raise ValueError(f"dossier posts/{num} introuvable")
-    legende = (d / "legende.txt").read_text(encoding="utf-8").strip()
+    legende = ajouter_abonne_toi((d / "legende.txt").read_text(encoding="utf-8").strip())
     # Option : posts/NN/collaborateurs.txt (1 compte par ligne, sans @, 3 max) -> invitation collab.
     fc = d / "collaborateurs.txt"
     collab = [l.strip().lstrip("@") for l in fc.read_text(encoding="utf-8").splitlines()
