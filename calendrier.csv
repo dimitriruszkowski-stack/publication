@@ -28,12 +28,12 @@ quand;post;statut;publie_le;media_id;lien;note
 2026-12-15 12:00;38;publie;2026-12-15 12:01;18095995574219585;https://www.instagram.com/p/Dg93zQ4l0op/;
 2026-12-16 12:00;66;a_publier;;;;riposte Le Pen (reel + Sounds Good)
 2026-12-16 18:30;68;a_publier;;;;reel Mélenchon (musique Comical, Mixkit)
-2026-12-17 12:00;39;a_publier;;;;riposte antisémitisme
+2026-12-17 12:00;70;a_publier;;;;Riposte Mélenchon « faillite », validé par Dimitri 16/12
 2026-12-17 18:30;69;a_publier;;;;reel « Le Pen fait du Mélenchon » (RN socialiste, Sounds Good)
 2026-12-18 12:00;65;a_publier;;;;Reel Sécu (RTL Fogiel 15/12), validé par Dimitri le 16/12
 2026-12-18 18:30;25;a_publier;;;;Reel meeting Lyon (son du discours) : LFI/Macron/RN
 2026-12-19 12:00;67;a_publier;;;;décryptage retraites v2 (remplace 41)
-2026-12-19 18:30;36;a_publier;;;;riposte Valet/sécurité
+2026-12-19 18:30;39;a_publier;;;;riposte antisémitisme (déplacé du 17/12)
 2026-12-20 12:00;33;a_publier;;;;Reel meeting Lyon : c'est nous qui arrivons
 2026-12-20 18:30;62;a_publier;;;;reel hype espoir
 2026-12-21 12:00;24;a_publier;;;;actualité
@@ -51,3 +51,4 @@ quand;post;statut;publie_le;media_id;lien;note
 2026-12-30 20:00;43;a_publier;;;;décryptage école
 2026-12-27 12:00;61;a_publier;;;;reel hype (musique Punked Up Fun, Mixkit), décalé pour le 69
 ;23;attente;;;;réserve (remplacé le 18/12 par 65)
+;36;attente;;;;réserve (remplacé le 19/12 par 39)
