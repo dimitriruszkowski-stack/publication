@@ -11,6 +11,7 @@ Un indicateur refusé par l'API (droit manquant, type de média non compatible) 
 au lieu de faire échouer tout le relevé.
 """
 import csv
+import subprocess
 import json
 import os
 import sys
@@ -35,7 +36,8 @@ METRIQUES = {
 COLONNES = ["releve_utc", "post", "media_id", "type", "publie_le_paris", "heure_paris", "jour",
             "age_h", "views", "reach", "likes", "comments", "shares", "saved", "total_interactions",
             "follows", "profile_visits", "profile_activity", "ig_reels_avg_watch_time_s",
-            "ig_reels_video_view_total_time_s", "taux_engagement_pct", "lien", "legende_debut"]
+            "ig_reels_video_view_total_time_s", "reels_skip_rate_pct", "duree_s", "visionnage_pct",
+            "taux_engagement_pct", "lien", "legende_debut"]
 JOURS = ["lun", "mar", "mer", "jeu", "ven", "sam", "dim"]
 
 
@@ -106,6 +108,36 @@ def compte(maintenant):
     return ligne
 
 
+SKIP_OK = [True]  # passe à False dès le premier refus : une seule requête de test par relevé
+
+
+def skip_rate(mid):
+    """Taux de « swipe » dans les 3 premières s (reels_skip_rate), si l'API le fournit."""
+    if not SKIP_OK[0]:
+        return ""
+    try:
+        r = api("GET", f"{mid}/insights", metric="reels_skip_rate")
+        for d in r.get("data", []):
+            return valeur(d)
+    except ErreurAPI as e:
+        print("reels_skip_rate indisponible :", str(e)[:160])
+        SKIP_OK[0] = False
+    return ""
+
+
+def duree(num):
+    """Durée du fichier reel.mp4 du dépôt (s), pour estimer la part visionnée."""
+    f = ROOT / "posts" / str(num) / "reel.mp4"
+    if not f.exists():
+        return ""
+    try:
+        out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                              "-of", "csv=p=0", str(f)], capture_output=True, text=True, timeout=30)
+        return round(float(out.stdout.strip()), 1)
+    except Exception:
+        return ""
+
+
 def main():
     STATS.mkdir(exist_ok=True)
     maintenant = datetime.now(timezone.utc)
@@ -150,10 +182,19 @@ def main():
             "profile_activity": ins.get("profile_activity", "") if not isinstance(ins.get("profile_activity"), dict) else json.dumps(ins["profile_activity"]),
             "ig_reels_avg_watch_time_s": ms("ig_reels_avg_watch_time"),
             "ig_reels_video_view_total_time_s": ms("ig_reels_video_view_total_time"),
+            "reels_skip_rate_pct": skip_rate(m["id"]) if type_ == "REELS" else "",
+            "duree_s": "", "visionnage_pct": "",
             "taux_engagement_pct": round(100 * inter / reach, 1) if reach else "",
             "lien": m.get("permalink", ""),
             "legende_debut": (m.get("caption") or "").replace("\n", " ")[:80],
         })
+    for l in lignes:
+        if l["type"] == "REEL" and l["post"] != "?":
+            d = duree(l["post"])
+            l["duree_s"] = d
+            w_ = l["ig_reels_avg_watch_time_s"]
+            if d and isinstance(w_, (int, float)):
+                l["visionnage_pct"] = round(100 * w_ / d)
     lignes.sort(key=lambda l: l["publie_le_paris"])
     jour = maintenant.astimezone(TZ).strftime("%Y-%m-%d")
     with (STATS / f"{jour}.csv").open("w", encoding="utf-8", newline="") as f:
