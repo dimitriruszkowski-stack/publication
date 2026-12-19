@@ -34,6 +34,14 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add stats/
           if git diff --cached --quiet; then echo "Rien de nouveau"; exit 0; fi
-          git commit -qm "stats : relevé du $(TZ=Europe/Paris date +%F)"
-          for i in 1 2 3 4; do git pull -q --rebase && git push -q && exit 0; sleep $((i*5)); done
+          # Le relevé le plus récent gagne : en cas de commit concurrent, on repart de main et on réécrit stats/.
+          cp -r stats /tmp/stats-releve
+          for i in 1 2 3 4; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            cp -r /tmp/stats-releve/. stats/
+            git add stats/
+            git diff --cached --quiet && exit 0
+            git commit -qm "stats : relevé du $(TZ=Europe/Paris date +%F)" && git push -q origin HEAD:main && exit 0
+            sleep $((i*5))
+          done
           exit 1
