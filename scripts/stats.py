@@ -11,7 +11,6 @@ Un indicateur refusé par l'API (droit manquant, type de média non compatible) 
 au lieu de faire échouer tout le relevé.
 """
 import csv
-import subprocess
 import json
 import os
 import sys
@@ -126,14 +125,22 @@ def skip_rate(mid):
 
 
 def duree(num):
-    """Durée du fichier reel.mp4 du dépôt (s), pour estimer la part visionnée."""
+    """Durée du fichier reel.mp4 du dépôt (s), lue dans l'atome mvhd (sans ffprobe)."""
     f = ROOT / "posts" / str(num) / "reel.mp4"
     if not f.exists():
         return ""
     try:
-        out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
-                              "-of", "csv=p=0", str(f)], capture_output=True, text=True, timeout=30)
-        return round(float(out.stdout.strip()), 1)
+        import struct
+        b = f.read_bytes()
+        i = b.find(b"mvhd")
+        if i < 0:
+            return ""
+        v = b[i + 4]
+        if v == 1:
+            ts, d = struct.unpack(">IQ", b[i + 24:i + 36])
+        else:
+            ts, d = struct.unpack(">II", b[i + 16:i + 24])
+        return round(d / ts, 1) if ts else ""
     except Exception:
         return ""
 
