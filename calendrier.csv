@@ -30,7 +30,7 @@ quand;post;statut;publie_le;media_id;lien;note
 2026-12-21 12:00;24;a_publier;;;;actualité
 2026-12-21 14:00;120;a_publier;;;;reel sondage Ifop « match à quatre » (LCI), titre validé par Dimitri 19/12
 2026-12-21 16:00;89;a_publier;;;;riposte électeur LFI (validé par Dimitri 16/12)
-2026-12-21 18:30;26;a_publier;;;;Reel meeting Lyon : tabac/travail
+2026-12-21 18:30;127;a_publier;;;;reel « Plus pauvre qu'un Italien » (stat LCI 19/12 + Lisnard surtaxe du travail), remplace 26 (même passage de Lisnard)
 2026-12-22 12:00;122;a_publier;;;;reel « La France passe à la caisse » (ticket), collab lisnarderie (validé par Dimitri 19/12)
 2026-12-22 14:00;121;a_publier;;;;reel vote utile « Face à Le Pen, un seul fait jeu égal » (série testée, accord Dimitri 19/12)
 2026-12-22 16:00;94;a_publier;;;;reel « Les patrons ne font rien ? Lisnard répond. » (validé par Dimitri 16/12)
@@ -74,3 +74,4 @@ quand;post;statut;publie_le;media_id;lien;note
 ;41;attente;;;;remplacé par 67 (choix Dimitri 15/12)
 ;23;attente;;;;réserve (remplacé le 18/12 par 65)
 ;36;attente;;;;réserve (remplacé le 19/12 par 39)
+;26;attente;;;;réserve (remplacé le 21/12 par 127, même passage tabac/travail)
