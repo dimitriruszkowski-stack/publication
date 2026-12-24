@@ -9,7 +9,7 @@ A0, A1 = 0.0, 4.21
 B0, B1 = 23.10, 25.93
 D0, D1 = 45.95, 48.66
 TA, TB, TD = A1-A0, B1-B0, D1-D0
-TC, TE = 3.9, 1.4
+TC, TE = 6.6, 1.4
 TOT = TA+TB+TC+TD+TE
 CSS = """@import url('fonts/local.css');
 *{margin:0;padding:0;box-sizing:border-box}
@@ -89,7 +89,7 @@ f.append(f'[bc]trim={CUT:.3f}:{TB:.3f},setpts=PTS-STARTPTS,{VL}[bc2]')
 f.append('[bw2][bc2]concat=n=2:v=1:a=0[bjoin]')
 seg('bjoin', 'null', 'ovB', subsB, B0, TB, 'B')
 seg(3, VL, 'ovD', subsD, D0, TD, 'D', extra=('ovD2',))
-st=[0,1.2,2.4,TC]
+st=[0,2.0,4.0,TC]
 for n in range(3):
     f.append(f'[{ix["c"+str(n+1)]}:v]trim=0:{st[n+1]-st[n]:.2f},setpts=PTS-STARTPTS,fps=30,setsar=1,format=yuv420p[c{n}]')
 f.append('[c0][c1][c2]concat=n=3:v=1:a=0[C]')

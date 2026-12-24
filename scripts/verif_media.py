@@ -10,6 +10,10 @@ for mid in sys.argv[1:]:
         print(api("GET", mid, fields="media_type,media_product_type,timestamp,permalink,like_count,comments_count,is_shared_to_feed"))
     except ErreurAPI as e:
         print("  erreur média :", e)
+    try:
+        print("  collaborateurs :", api("GET", f"{mid}/collaborators"))
+    except ErreurAPI as e:
+        print("  collaborateurs : erreur", e)
     for m in ["views", "reach", "likes", "shares", "saved", "ig_reels_avg_watch_time"]:
         try:
             r = api("GET", f"{mid}/insights", metric=m)
