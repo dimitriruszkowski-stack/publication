@@ -45,12 +45,12 @@ quand;post;statut;publie_le;media_id;lien;note
 2026-12-25 16:00;127;a_publier;;;;reel « Plus pauvre qu'un Italien » v2 (stat LCI + Lisnard), validé par Dimitri 24/12
 2026-12-25 18:30;130;a_publier;;;;reel pilote qualité « Le Pen fait du Mélenchon » v2 (Lisnard en vraie voix à l'image 0, 17,6 s), validé par Dimitri 24/12
 2026-12-26 12:00;134;a_publier;;;;reel « Villepin voit Lisnard partout » (DLive 21/12), validé par Dimitri 24/12
-2026-12-26 16:00;125;a_publier;;;;reel « Ils sont déjà partis » (riposte Mélenchon, écran Mélenchon rallongé)
+2026-12-26 16:00;135;a_publier;;;;reel Tanguy « FAUX ! » v3 (validé par Dimitri 24/12)
 2026-12-26 18:30;132;a_publier;;;;reel « Lisnard recadre Bruno Le Maire » v3 (validé par Dimitri 24/12)
 2026-12-27 12:00;86;a_publier;;;;reel « Le Pen la socialiste » (validé par Dimitri 16/12, Sounds Good déjà mixée)
 2026-12-27 16:00;81;a_publier;;;;Reel meeting Lyon (vraies images, voix seule) : quatre mois
 2026-12-27 18:30;33;a_publier;;;;Reel meeting Lyon : c'est nous qui arrivons · décalé du 20/12 pour le 111
-2026-12-28 12:00;22;a_publier;;;;actualité (décalé du 22/12 pour le 122)
+2026-12-28 12:00;125;a_publier;;;;reel « Ils sont déjà partis » (riposte Mélenchon, écran Mélenchon rallongé) · décalé du 26/12 pour le 135
 2026-12-28 16:00;84;a_publier;;;;Reel meeting Lyon (vraies images, voix seule) : mérite · remis au 28/12 (pilote 130 le 25/12 18:30), 31 de nouveau en réserve
 2026-12-28 18:30;131;a_publier;;;;reel « Libéral et fasciste ? Il faut choisir. » (Lyon + L'Express 15/12), demandé par Dimitri 24/12
 2026-12-29 12:00;112;a_publier;;;;reel « Le Pen recule. Lisnard monte. » v3 (validé par Dimitri 24/12)
@@ -66,6 +66,7 @@ quand;post;statut;publie_le;media_id;lien;note
 2027-01-01 18:30;35;a_publier;;;;Reel meeting Lyon : dignité humaine / antiracistes · décalé du 26/12 pour le 134
 2027-01-02 12:00;137;a_publier;;;;reel « Lescure attaque. Lisnard répond. » (DLive 21/12), validé par Dimitri 24/12
 2027-01-03 12:00;138;a_publier;;;;reel « Pas de HLM pour les trafiquants » (DLive 21/12), validé par Dimitri 24/12
+2027-01-03 18:30;22;a_publier;;;;actualité · À REFAIRE avant le 03/01 (décalé du 28/12 pour le 125)
 ;64;attente;;;;réserve (remplacé le 25/12 par 84 : décrochage 59-65 % à 3 s des reels hype)
 ;02;attente;;;;à replanifier (tri actualité)
 ;03;attente;;;;à replanifier (tri actualité)
