@@ -20,3 +20,11 @@ for mid in sys.argv[1:]:
             print(" ", m, [v.get("values") or v.get("total_value") for v in r.get("data", [])])
         except ErreurAPI as e:
             print(" ", m, "erreur :", e)
+    try:
+        r = api("GET", f"{mid}/comments", fields="text,timestamp,like_count,replies{text}", limit=50)
+        for c in r.get("data", []):
+            print("  commentaire :", c.get("timestamp"), c.get("like_count"), "|", (c.get("text") or "").replace("\n", " ")[:200])
+            for rep in (c.get("replies") or {}).get("data", []):
+                print("    réponse :", (rep.get("text") or "").replace("\n", " ")[:200])
+    except ErreurAPI as e:
+        print("  commentaires : erreur", e)
