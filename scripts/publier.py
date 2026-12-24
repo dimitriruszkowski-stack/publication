@@ -208,8 +208,20 @@ def attendre_conteneur(cid, max_s=600):
 
 
 def creer_conteneurs(ig_id, p):
-    """Crée le(s) conteneur(s) et renvoie l'id du conteneur à publier."""
-    extra = {"collaborators": json.dumps(p["collab"])} if p.get("collab") else {}
+    """Crée le(s) conteneur(s) et renvoie l'id du conteneur à publier.
+
+    Si Instagram refuse le conteneur alors que des collaborateurs sont invités,
+    on recommence une fois sans invitation : le post sort quand même, sans collab."""
+    if not p.get("collab"):
+        return _creer_conteneurs(ig_id, p, {})
+    try:
+        return _creer_conteneurs(ig_id, p, {"collaborators": json.dumps(p["collab"])})
+    except ErreurAPI as e:
+        print(f"  ⚠ conteneur refusé avec les collaborateurs {p['collab']} ({e}) : nouvel essai sans invitation")
+        return _creer_conteneurs(ig_id, p, {})
+
+
+def _creer_conteneurs(ig_id, p, extra):
     if p["type"] == "reel":
         params = {"media_type": "REELS", "video_url": url_publique(p["fichiers"][0]),
                   "caption": p["legende"], "share_to_feed": "true", **extra}
