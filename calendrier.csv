@@ -49,6 +49,7 @@ quand;post;statut;publie_le;media_id;lien;note
 2026-12-27 16:00;81;a_publier;;;;Reel meeting Lyon (vraies images, voix seule) : quatre mois
 2026-12-27 18:30;33;a_publier;;;;Reel meeting Lyon : c'est nous qui arrivons · décalé du 20/12 pour le 111
 2026-12-28 12:00;22;a_publier;;;;actualité (décalé du 22/12 pour le 122)
+2026-12-28 16:00;31;a_publier;;;;Reel meeting Lyon (vraies images) : jeunes partis à l'étranger · sorti de réserve pour remplacer le 84
 2026-12-29 16:00;83;a_publier;;;;Reel meeting Lyon (vraies images, voix seule) : main tendue
 2026-12-30 16:00;85;a_publier;;;;Reel meeting Lyon (vraies images, voix seule) : culture
 2026-12-30 20:00;43;a_publier;;;;décryptage école
@@ -70,7 +71,6 @@ quand;post;statut;publie_le;media_id;lien;note
 ;19;attente;;;;à replanifier (tri actualité)
 ;21;attente;;;;à replanifier (tri actualité)
 ;30;attente;;;;Reel meeting Lyon en réserve : jeunesse
-;31;attente;;;;Reel meeting Lyon en réserve : Londres, revenez
 ;41;attente;;;;remplacé par 67 (choix Dimitri 15/12)
 ;23;attente;;;;réserve (remplacé le 18/12 par 65)
 ;36;attente;;;;réserve (remplacé le 19/12 par 39)
