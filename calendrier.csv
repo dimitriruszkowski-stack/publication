@@ -64,21 +64,21 @@ quand;post;statut;publie_le;media_id;lien;note
 2026-12-31 18:30;92;a_publier;;;;reel micro-trottoir immigration v3 (validé par Dimitri 24/12)
 2027-01-01 12:00;133;manuel;;;;reel Patrick Sébastien : version B (porte, sans musique) postée par Dimitri depuis l'app avec « Toc toc » (choix 29/12)
 2027-01-01 16:00;84;a_publier;;;;Reel meeting Lyon (vraies images, voix seule) : mérite · remis au 28/12 (pilote 130 le 25/12 18:30), 31 de nouveau en réserve · décalé du 28/12 pour le 146
-2027-01-01 18:30;35;a_publier;;;;Reel meeting Lyon : dignité humaine / antiracistes · décalé du 26/12 pour le 134
 2027-01-02 12:00;137;a_publier;;;;reel « Lescure attaque. Lisnard répond. » (DLive 21/12), validé par Dimitri 24/12
 2027-01-02 16:00;139;a_publier;;;;reel « Bilan de Macron : +1 400 milliards de dette » (validé par Dimitri 24/12)
-2027-01-02 18:30;42;a_publier;;;;reel « 4,7 % d'économies. C'est excessif ? » v2 (Lisnard DLive dès l'image 0), validé par Dimitri 24/12 · décalé du 29/12 pour le 127
-2027-01-03 12:00;138;a_publier;;;;reel « Pas de HLM pour les trafiquants » (DLive 21/12), validé par Dimitri 24/12
 2027-01-03 16:00;143;a_publier;;;;reel « Macron veut une règle d'or. Lisnard l'applique déjà. » (validé par Dimitri 24/12)
 2027-01-03 18:30;22;a_publier;;;;reel « Code du travail : Lisnard répond à Le Pen. » v3 (Lyon), validé par Dimitri 24/12 (titre distinct du 146 Badinter du 28/12)
 2027-01-04 12:00;141;a_publier;;;;reel « De la Javel sur les plages de Cannes ? Faux. » (DLive 21/12), validé par Dimitri 24/12
 2027-01-04 16:00;140;a_publier;;;;reel « Macron fait la morale. Lisnard refuse. » (validé par Dimitri 24/12)
-2027-01-04 18:30;148;a_publier;;;;reel Porcher contre Lisnard (France 2 10/12), validé par Dimitri 26/12
-2027-01-05 12:00;142;a_publier;;;;reel « Que des bots ? Faux. » (DLive 21/12), validé par Dimitri 24/12
 2027-01-05 16:00;81;a_publier;;;;reel « Réussir sans quitter la France. » v3 (Lisnard Lyon dès l'image 0), validé par Dimitri 24/12 · décalé du 27/12 pour le 145
 2027-01-05 18:30;147;a_publier;;;;reel « Le socialisme ? Lisnard cite Churchill. » (Lyon), validé par Dimitri 25/12
 2027-01-06 12:00;144;a_publier;;;;reel « La dette coûte plus que la justice. » (DLive 21/12), validé par Dimitri 24/12
 2027-01-06 16:00;91;a_publier;;;;reel « Clémence Guetté (LFI) : deux intox sur Lisnard » (validé par Dimitri 24/12) · décalé du 31/12 pour le 149
+;35;attente;;;;Reel meeting Lyon : dignité humaine / antiracistes · décalé du 26/12 pour le 134 · réserve 31/12 (2 reels/jour du 1 au 7/01), prévu le 2027-01-01 18:30
+;42;attente;;;;reel « 4,7 % d'économies. C'est excessif ? » v2 (Lisnard DLive dès l'image 0), validé par Dimitri 24/12 · décalé du 29/12 pour le 127 · réserve 31/12 (2 reels/jour du 1 au 7/01), prévu le 2027-01-02 18:30
+;138;attente;;;;reel « Pas de HLM pour les trafiquants » (DLive 21/12), validé par Dimitri 24/12 · réserve 31/12 (2 reels/jour du 1 au 7/01), prévu le 2027-01-03 12:00
+;148;attente;;;;reel Porcher contre Lisnard (France 2 10/12), validé par Dimitri 26/12 · réserve 31/12 (2 reels/jour du 1 au 7/01), prévu le 2027-01-04 18:30
+;142;attente;;;;reel « Que des bots ? Faux. » (DLive 21/12), validé par Dimitri 24/12 · réserve 31/12 (2 reels/jour du 1 au 7/01), prévu le 2027-01-05 12:00
 ;64;attente;;;;réserve (remplacé le 25/12 par 84 : décrochage 59-65 % à 3 s des reels hype)
 ;02;attente;;;;à replanifier (tri actualité)
 ;03;attente;;;;à replanifier (tri actualité)
